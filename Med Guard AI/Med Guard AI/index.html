@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediGuide AI — Responsible Health Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 10v16M10 18h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">MediGuide<span class="brand-accent">AI</span></span>
+          <span class="brand-tagline">Responsible Health Intelligence</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-section="assess">Assessment</button>
+        <button class="nav-btn" data-section="history">History</button>
+        <button class="nav-btn" data-section="about">About</button>
+      </nav>
+      <div class="disclaimer-badge">
+        <span class="pulse-dot"></span> Not a substitute for medical care
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── MAIN ─── -->
+  <main class="app-main">
+
+    <!-- LEFT PANEL: Input Form -->
+    <section class="panel panel-input" id="inputPanel">
+      <div class="panel-header">
+        <h2>Health Assessment</h2>
+        <p class="panel-sub">Fill in your details for personalised guidance</p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="steps">
+        <div class="step active" data-step="1"><span>1</span>Profile</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span>2</span>Symptoms</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span>3</span>Reports</div>
+      </div>
+
+      <!-- Step 1: Profile -->
+      <div class="form-step active" id="step1">
+        <div class="field-group">
+          <label class="field-label">Full Name</label>
+          <input type="text" id="userName" class="field-input" placeholder="e.g. Arjun Sharma" />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Age</label>
+            <input type="number" id="userAge" class="field-input" placeholder="25" min="1" max="120" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Gender</label>
+            <select id="userGender" class="field-input field-select">
+              <option value="">Select…</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other / Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Height (cm)</label>
+            <input type="number" id="userHeight" class="field-input" placeholder="170" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Weight (kg)</label>
+            <input type="number" id="userWeight" class="field-input" placeholder="65" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Known Conditions / Allergies</label>
+          <input type="text" id="userConditions" class="field-input" placeholder="e.g. Diabetes, Penicillin allergy" />
+        </div>
+        <button class="btn-next" onclick="goToStep(2)">Next: Symptoms →</button>
+      </div>
+
+      <!-- Step 2: Symptoms -->
+      <div class="form-step" id="step2">
+        <div class="field-group">
+          <label class="field-label">Describe your symptoms</label>
+          <textarea id="userSymptoms" class="field-input field-textarea" placeholder="Describe what you're experiencing — when it started, severity, any triggers…"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Duration</label>
+            <select id="symptomDuration" class="field-input field-select">
+              <option value="">Select…</option>
+              <option value="today">Started today</option>
+              <option value="2-3days">2–3 days</option>
+              <option value="1week">About a week</option>
+              <option value="2weeks">1–2 weeks</option>
+              <option value="1month">1 month+</option>
+              <option value="chronic">Chronic / recurring</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Pain Level (0–10)</label>
+            <input type="range" id="painLevel" class="field-range" min="0" max="10" value="3" oninput="updatePainLabel(this.value)" />
+            <div class="range-labels">
+              <span>0 – None</span><span id="painValue" class="range-val">3</span><span>10 – Severe</span>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Temperature (°F, if measured)</label>
+          <input type="number" id="userTemp" class="field-input" placeholder="98.6" step="0.1" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Blood Pressure (systolic/diastolic, if known)</label>
+          <input type="text" id="userBP" class="field-input" placeholder="e.g. 120/80" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" onclick="goToStep(1)">← Back</button>
+          <button class="btn-next" onclick="goToStep(3)">Next: Upload Reports →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Reports -->
+      <div class="form-step" id="step3">
+        <div class="upload-area" id="uploadArea" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="handleDragLeave(event)">
+          <div class="upload-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 32V16M17 23l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36c0 2.2 1.8 4 4 4h24c2.2 0 4-1.8 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-title">Drag & drop reports here</p>
+          <p class="upload-sub">X-rays, blood reports, BP readings, injury photos, prescriptions</p>
+          <label class="upload-btn">
+            Browse Files
+            <input type="file" id="reportFiles" multiple accept="image/*,.pdf" style="display:none" onchange="handleFileSelect(this.files)" />
+          </label>
+          <p class="upload-formats">Supports: JPG, PNG, PDF · Max 10MB each</p>
+        </div>
+
+        <div id="filePreviewList" class="file-preview-list"></div>
+
+        <div class="field-group mt-12">
+          <label class="field-label">Additional notes on reports</label>
+          <textarea id="reportNotes" class="field-input field-textarea small" placeholder="Any specific values from reports, doctor's notes, or previous prescriptions…"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" onclick="goToStep(2)">← Back</button>
+          <button class="btn-analyze" id="analyzeBtn" onclick="startAnalysis()">
+            <span class="btn-analyze-inner">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Analyse & Get Guidance
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Results -->
+    <section class="panel panel-results" id="resultsPanel">
+      <!-- Empty State -->
+      <div class="results-empty" id="resultsEmpty">
+        <div class="empty-illustration">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="50" fill="var(--surface-2)"/>
+            <path d="M40 60h40M60 40v40" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="20" stroke="var(--accent-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+        <h3>Your guidance will appear here</h3>
+        <p>Complete the assessment form and click <strong>Analyse</strong> to receive personalised health guidance.</p>
+        <div class="feature-pills">
+          <span>💊 Diet advice</span>
+          <span>🩺 Doctor alerts</span>
+          <span>📋 Prescriptions</span>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div class="results-loading" id="resultsLoading" style="display:none">
+        <div class="loading-pulse">
+          <div class="lp-ring r1"></div>
+          <div class="lp-ring r2"></div>
+          <div class="lp-ring r3"></div>
+          <div class="lp-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <p class="loading-text">Analysing your health data…</p>
+        <p class="loading-sub">Reviewing symptoms · Cross-referencing reports · Generating personalised guidance</p>
+      </div>
+
+      <!-- Results Content -->
+      <div class="results-content" id="resultsContent" style="display:none">
+
+        <!-- Urgency Banner -->
+        <div class="urgency-banner" id="urgencyBanner"></div>
+
+        <!-- Patient Summary Card -->
+        <div class="result-card card-summary" id="summaryCard"></div>
+
+        <!-- Tabs -->
+        <div class="result-tabs">
+          <button class="rtab active" data-tab="overview">Overview</button>
+          <button class="rtab" data-tab="diet">Diet & Recovery</button>
+          <button class="rtab" data-tab="meds">Medicines</button>
+        </div>
+
+        <div class="rtab-content active" id="tab-overview"></div>
+        <div class="rtab-content" id="tab-diet"></div>
+        <div class="rtab-content" id="tab-meds"></div>
+
+        <!-- Medical Disclaimer -->
+        <div class="disclaimer-box">
+          <div class="disclaimer-icon">⚕️</div>
+          <div>
+            <strong>Medical Disclaimer</strong>
+            <p>MediGuide AI provides general health information and guidance only. It is <em>not</em> a licensed medical professional and does not replace a qualified doctor's diagnosis, advice, or treatment. Always consult a certified healthcare provider for medical decisions, emergencies, or if symptoms worsen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── HISTORY SECTION ─── -->
+  <section class="app-section hidden" id="historySection">
+    <div class="section-inner">
+      <h2>Assessment History</h2>
+      <p class="section-sub">Your recent health assessments</p>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT SECTION ─── -->
+  <section class="app-section hidden" id="aboutSection">
+    <div class="section-inner about-grid">
+      <div class="about-hero">
+        <h2>Responsible AI<br/><em>for Healthcare</em></h2>
+        <p>MediGuide AI is built on principles of fairness, transparency, and safety. We believe AI should empower — not replace — qualified medical professionals.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <span class="about-icon">🔒</span>
+          <h4>Privacy First</h4>
+          <p>Your data is processed locally. Nothing is stored without consent.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-icon">⚖️</span>
+          <h4>Bias-Aware</h4>
+          <p>Recommendations account for age, gender and conditions fairly.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-icon">🧑‍⚕️</span>
+          <h4>Doctor First</h4>
+          <p>Serious symptoms always escalate to professional consultation.</p>
+        </div>
+        <div class="about-card">
+          <span class="about-icon">📊</span>
+          <h4>Transparent</h4>
+          <p>Every recommendation shows its reasoning clearly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctor Recommendation Modal -->
+  <div class="modal-overlay" id="doctorModal" style="display:none">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-icon urgent">🚨</div>
+      <h3>Urgent: Please See a Doctor</h3>
+      <p id="modalReason"></p>
+      <div class="modal-actions">
+        <button class="btn-emergency" onclick="closeModal()">Understood — I'll seek help</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
